@@ -1,0 +1,28 @@
+services:
+  open-webui:
+    ports:
+      - "4002:8080"
+
+  dashboard:
+    ports:
+      - "4020:9002"
+
+  rag-api:
+    ports:
+      - "4021:9001"
+
+  litellm:
+    ports:
+      - "4022:4000"
+
+  mcp-server:
+    ports:
+      - "8765:8765"
+
+  chromadb:
+    ports:
+      - "8100:8000"
+
+  ollama:
+    ports:
+      - "11434:11434"
