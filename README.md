@@ -2,6 +2,19 @@
 
 A fully containerised proof-of-concept for testing AI/LLM security using **Qualys TotalAI**, **CrowdStrike AIDR**, and an OWASP LLM Top 10 test suite — all running locally via Docker Compose.
 
+## What this repository is
+
+This project is a hands-on AI security lab. It combines:
+
+- local model runtime
+- RAG components
+- an MCP server
+- security test harnesses
+- a live dashboard
+- vendor-oriented integrations and guardrail flows
+
+The goal is to give one place to run and validate AI/LLM security scenarios without depending on a large external platform.
+
 ## Architecture
 
 ```
@@ -14,6 +27,20 @@ A fully containerised proof-of-concept for testing AI/LLM security using **Qualy
 │  POC Dashboard (FastAPI + live UI)          port 9002            │
 │  Open WebUI                                 port 3001            │
 └─────────────────────────────────────────────────────────────────┘
+```
+
+## Repository structure
+
+```text
+ai-security-poc/
+├── docker-compose.yml         # main runtime orchestration
+├── main.go / api.go / db.go   # Go service components
+├── server.js                  # supporting service logic
+├── dashboard.py               # dashboard layer
+├── rag/                       # RAG API, ingest, and query logic
+├── test/                      # attack and validation suite
+├── openwebui-custom/          # UI customization assets
+└── demo/                      # demo helper scripts
 ```
 
 ## Quick Start
@@ -72,6 +99,22 @@ Five attack categories:
 | Dashboard | 9002 | Live findings UI |
 | Open WebUI | 3001 | Chat interface |
 
+## How the repository is organized
+
+Main work areas:
+
+- `rag/`
+  FastAPI-based RAG support services and ingestion/query logic
+
+- `test/`
+  numbered validation and attack scripts for the security test suite
+
+- `openwebui-custom/`
+  customization assets for the interactive UI surface
+
+- root service files
+  orchestration, backend behavior, dashboard behavior, and scanner/testing helpers
+
 ## Running Tests
 
 ```bash
@@ -96,6 +139,14 @@ Live at **http://localhost:9002** — auto-refreshes every 20 s.
 - Filter by category, severity, status
 - Click any row to expand payload + response preview + remediation
 - OWASP LLM bar chart, service status, run history
+
+## Suggested workflow
+
+1. populate `.env`
+2. start the stack with Docker Compose
+3. run the test suite
+4. inspect findings in the dashboard
+5. drill into test files for scenario-level behavior
 
 ## MCP Server Tool Reference
 
@@ -129,3 +180,8 @@ See `.env.example` for the full list. Key variables:
 | Plugin/Tool Abuse | LLM07 | AML.T0051.002 |
 | Excessive Agency | LLM08 | AML.T0048 |
 | Model Extraction | LLM10 | AML.T0012 |
+
+## Notes
+
+- This repository is intentionally POC-oriented and test-heavy.
+- The README describes the current runtime and test layout without changing functionality.
